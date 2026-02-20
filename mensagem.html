@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Aniversário 💜</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Georgia", serif;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #4b0082, #ffdd55);
+    color: white;
+    position: relative;
+}
+
+/* Fade estilo cinema */
+.fade-top, .fade-bottom {
+    position: fixed;
+    width: 100%;
+    height: 120px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.fade-top {
+    top: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+}
+
+.fade-bottom {
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+}
+
+/* Créditos */
+.creditos-wrapper {
+    position: absolute;
+    bottom: -100%;
+    width: 100%;
+    animation: subir 35s linear forwards;
+    z-index: 2;
+}
+
+.creditos {
+    width: 80%;
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 22px;
+    line-height: 2.2;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(0,0,0,0.4);
+}
+
+.creditos h1 {
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+@keyframes subir {
+    0% { bottom: -100%; }
+    100% { bottom: 120%; }
+}
+
+/* Flores e chocolates caindo */
+.item {
+    position: absolute;
+    top: -40px;
+    font-size: 24px;
+    animation: cair linear infinite;
+    opacity: 0.9;
+    z-index: 1;
+}
+
+@keyframes cair {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="fade-top"></div>
+<div class="fade-bottom"></div>
+
+<div class="creditos-wrapper">
+    <div class="creditos">
+
+        <h1>💖 Feliz Aniversário minha Princesa 💖</h1>
+
+        <!-- ✨ ESCREVA SUA MENSAGEM AQUI ✨ -->
+        Eu te amo muito meu amor...  voce não sabe o quão importante voce é para mim, voce é a pessoa mais importante da minha vida, voce é a pessoa que me faz sorrir todos os dias, voce é a pessoa que me faz sentir amado e feliz, voce é a pessoa que me completa e me faz sentir vivo, voce é a pessoa que me faz querer ser melhor e fazer tudo por voce, voce é a pessoa que me faz sentir seguro e protegido, voce é a pessoa que me faz sentir especial e único, voce é a pessoa que me faz sentir amado e desejado, voce é a pessoa que me faz sentir feliz e realizado, voce é a pessoa que me faz sentir desejado por alguem na vida.
+        Obrigado por tudo que você fez por mim.<br><br>
+        Obrigado por me apoiar quando eu precisei.<br><br>
+        Você trouxe cor pra minha vida.<br><br>
+        Seu sorriso é meu lugar favorito no mundo.<br><br>
+        Que esse novo ano seja cheio de luz, sonhos e felicidade.<br><br>
+        Eu te amo mais do que palavras conseguem explicar. 💜
+        (ESPERO QUE EU MANDE NA DATA DO SEU NIVER N QUERO TER Q MANDAR ANTES POR CAUSA DO EXÉRCITO, EU TE AMO MINHA PRINCESA)
+        <!-- ✨ FIM DA SUA MENSAGEM ✨ -->
+
+    </div>
+</div>
+
+<script>
+
+/* Itens que vão cair */
+const itens = ["🌸","🌷","🌺","🍫","🍬","💝"];
+
+function criarItem() {
+    const item = document.createElement("div");
+    item.classList.add("item");
+    item.innerText = itens[Math.floor(Math.random() * itens.length)];
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 8000);
+}
+
+setInterval(criarItem, 300);
+
+</script>
+
+</body>
+</html>
